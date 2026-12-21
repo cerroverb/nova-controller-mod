@@ -1,0 +1,17 @@
+1227ff8af8cc473b2fefccfb635c55be2da177ba31007be0bd40bcb510de49b6  ./nova-mod-recovery.bin
+e68e00c067a5e4a9d36dbf8421fa54fe81bbc3eaa87ef60470ccbe1234d548fe  ./nova-mod-recovery-txdma.bin
+8f26d24844c63d372479dbf9300985ee7aaf1f52cb479a390c6c280ed857ae73  ./nova-mod-recovery-txdma-link.bin
+b982f0c7ccea35f9b07aa0e57b4975975e680eeedc6832d616f61e77d069f2d9  ./nova-mod-recovery-txdma-link-fasti2c.bin
+fd10890573dce47f65c6fada51cafc8fd1ef98ef01fc7c9c35eca599c69e4aef  ./nova-mod-recovery-txdma-link-fasti2c-i2cdelay5.bin
+6e36e17e84ad87f14f585f5691ffe83fc75f833142fe498c451f0e47a30f7787  ./nova-mod-recovery-txdma-link-i2cdelay5-adcscan.bin
+a2901e095b6d97ea61892eab57cb0173be09b479d8339ed859dbe9dd692ad5ba  ./nova-mod-recovery-txdma-link-i2cdelay5-adcscan-loopidle.bin
+b3c1162403d5b7fd7bfcd1452546f35507d5aa526b743d095ba4cef9e8a6a4d7  ./nova-mod-recovery-txdma-link-i2cdelay5.bin
+a007564a452d732a1a8c33cc49df0959b5205b8a20499eb0325f2a12de1b6552  ./nova-mod-recovery-txdma-link-i2cdelay5-loopidle.bin
+d6b38a859885994cdecc445fe51741abd8f549c18f03d0d7330fbd895ddcb436  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c.bin
+c63f2c99c9239f7ee92139c7775cd5b57c829b3c958e1907de242820f05488d1  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-linkquiet.bin
+0f5690a59d889bb7e4810568a420d0a1815b476f6eab1b56a672b4833ae009c3  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync.bin
+4c2c2f6bf02edba1d0e2d73d993d0b3147a581bc3f41ae36158c9ed96ebec904  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc.bin
+8026d694fe81e6d339e8892de59118510321f15c714ae6e3014bccaa683c73e0  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap.bin
+28ba81484284e54e085bda60b425ce1fd6f3db71bd3caf49dec1ae7c811e1dde  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast.bin
+e821e14ee07c7e51e9ddcb7e5be4506fb249aa1f6da1b7ed686e709dbeaf1aae  ./nova-mod-recovery-txdma-link-i2cdelay6.bin
+e10ddac33b46f0daf5f3bf74dae831ca220c5324b2dee4a6f7f213015133d4c0  ./nova-mod-recovery-txdma-link-i2cdelay7.bin

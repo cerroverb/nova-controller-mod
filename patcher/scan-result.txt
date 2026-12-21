@@ -1,0 +1,16 @@
+Overlap scan of every file in this repository, 2026-12-21.
+
+Command, run from the repository root with the stock file and Arm Compiler 6.18 (build 22) installed
+
+python3 -I patcher/scan_overlap.py mcuapp_firmware.bin --lib mc_2.l --lib mc_8.l --lib mc_p.l --lib mc_w.l --lib mf_2.l --lib mf_8.l --lib mf_p.l --lib mf_w.l --names patcher/scan-names.txt $(git ls-files)
+
+- Reference data. The stock mcuapp_firmware.bin (sha256 8a66cd6298b67e1732a1bdb11903a15d566d8bb628a74cab5651587e4fde3652) and the executable sections of every member of the eight microlib archives in lib/armlib of Arm Compiler 6.18.
+- Each file is scanned as raw bytes and as decoded hex dumps (16 or more spaced hex bytes, or 32 or more hex digits in a row). The two deltas are also scanned as a whole and their literal data on its own.
+- Result. 0 runs of 16 or more bytes shared with the stock image or with microlib code. The literal data of both deltas (7837 bytes in 383 runs and 7403 bytes in 371 runs) has 0 such runs. make_delta.py copies every run of 8 or more bytes that the stock image also holds, so its literal data cannot hold one.
+- 21 runs lie inside the 6 identifiers of scan-names.txt and are listed as names, not counted. They are the names of stock functions and of the two stick bus objects. The stock image holds the same texts as debug strings. The mod's own source and tests call these functions and objects by name, mod/README.md names one, and scan-names.txt lists them.
+- The same command against the stock Odin 3 file (sha256 fbc935ba775f642a2fde16d452793a0c5bc0fdc8b696127735df2ee3824bfc5f) also gives 0 runs.
+
+What is not in the published files
+
+- The decompiled stock source, the stock files the mod changes, and the function ledgers and symbol lists of the decompile.
+- The build time of the stock version string. The version is written with its date apart.
