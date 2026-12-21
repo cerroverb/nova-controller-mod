@@ -12,6 +12,8 @@ c63f2c99c9239f7ee92139c7775cd5b57c829b3c958e1907de242820f05488d1  ./nova-mod-rec
 0f5690a59d889bb7e4810568a420d0a1815b476f6eab1b56a672b4833ae009c3  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync.bin
 4c2c2f6bf02edba1d0e2d73d993d0b3147a581bc3f41ae36158c9ed96ebec904  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc.bin
 8026d694fe81e6d339e8892de59118510321f15c714ae6e3014bccaa683c73e0  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap.bin
+b34c0c332379a7b35996c3516dc55d6fd60c7b0c761adf645cf148861a6b6208  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq.bin
+b6a46e90887a36bf69ca363f3a8f39a182b7cf90155ec109e31209e42d5f20ff  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap.bin
 28ba81484284e54e085bda60b425ce1fd6f3db71bd3caf49dec1ae7c811e1dde  ./nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast.bin
 e821e14ee07c7e51e9ddcb7e5be4506fb249aa1f6da1b7ed686e709dbeaf1aae  ./nova-mod-recovery-txdma-link-i2cdelay6.bin
 e10ddac33b46f0daf5f3bf74dae831ca220c5324b2dee4a6f7f213015133d4c0  ./nova-mod-recovery-txdma-link-i2cdelay7.bin

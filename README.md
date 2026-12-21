@@ -9,7 +9,7 @@ Controller firmware mod for the Retroid Pocket Nova. 1000 reports per second ins
 - Two minutes logged during play gave 998-999 reports/s and no driver messages.
 - After sleep and wake the link came back at 1000000 baud with CRC, 999 interrupts/s before and 1000 after, no rejected frame.
 - 60 s idle checks of the last two images showed 0 events. Some first checks right after a flash showed 3 to 4 axis events, a repeat showed 0.
-- The emulator suite passes with 1917 checks and 0 failed.
+- The emulator suite passes with 2174 checks and 0 failed.
 
 It is a port of cerroverb/odin3-controller-mod, which describes every change. The Nova runs the same firmware code base as the Odin 3 (cerroverb/nova-mcu-firmware, docs/firmware-overview.md).
 
@@ -22,14 +22,14 @@ echo "=== build the images from the stock file ==="
 python3 -I patcher/apply_patch.py mcuapp_firmware.bin
 ```
 
-Use nova-controller-mod-crc-cap-keyfast.bin (sha256 28ba8148...), the capped image that reports a button press or release at once. nova-controller-mod-crc-cap.bin (sha256 8026d694...) is the same without the fast key handling.
+Use nova-controller-mod-crc-cap-keyfast-adcirq-rxgap.bin (sha256 b6a46e90...). It is the capped image that reports a button press or release at once, with two fixes for a link request that could go unanswered after a driver reload (cerroverb/odin3-controller-mod describes them as changes 10 and 11). nova-controller-mod-crc-cap-keyfast.bin (sha256 28ba8148...) is the same without those fixes, and nova-controller-mod-crc-cap.bin (sha256 8026d694...) also lacks the fast key handling.
 
 The block below is an example for the test device, where the module is /storage/Games/nova-rsinput/rsinput_nova.ko and takes the place of the built-in driver. ROCKNIX runs it as root.
 
 ```
 echo "=== stage the image ==="
 mkdir -p /storage/Games/nova-rsinput/fw
-cp patcher/out/nova-controller-mod-crc-cap-keyfast.bin /storage/Games/nova-rsinput/fw/rsinput-mcu-update.bin
+cp patcher/out/nova-controller-mod-crc-cap-keyfast-adcirq-rxgap.bin /storage/Games/nova-rsinput/fw/rsinput-mcu-update.bin
 echo -n /storage/Games/nova-rsinput/fw > /sys/module/firmware_class/parameters/path
 echo "=== replace the built-in driver ==="
 echo serial1-0 > /sys/bus/serial/drivers/rsinput/unbind
