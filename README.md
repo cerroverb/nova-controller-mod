@@ -52,6 +52,8 @@ Tested on one Retroid Pocket Nova on ROCKNIX nightly 20261219. Use at your own r
 
 docs/device-tests has the flash steps, the reboot and the sleep test. mod/README.md says what the port changed.
 
+To rebuild the images from source instead of the patcher, the decompiled stock source is needed in mod/src (cerroverb/nova-mcu-decomp). Set TOOLCHAIN to your Arm Compiler 6.18 folder (holding ac6/6.18/bin) and STOCK_FIRMWARE to your stock file, then run mod/build.sh. Without them the script looks under /opt.
+
 Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery, link and key code, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
 
 GPL-3.0-or-later for my own code, except mod/src which is MIT (mod/src/LICENSE) so it can be built into the vendor's firmware. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr, the notice in mod/src/startup/startup_gd32e23x.s). The stock firmware belongs to its vendor and is not part of this repository.

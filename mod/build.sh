@@ -2,9 +2,9 @@
 # The all-off baseline in work/baseline has no recovery layer and must never be flashed.
 set -eu
 ROOT=/opt
-TOOLCHAIN=$ROOT/odin3-mcu-matchcheck/toolchain
+TOOLCHAIN=${TOOLCHAIN:-$ROOT/odin3-mcu-matchcheck/toolchain}
 TC=$TOOLCHAIN/ac6/6.18/bin
-KEY=$ROOT/nova-mcu-answer-key/mcuapp_firmware.bin
+KEY=${STOCK_FIRMWARE:-$ROOT/nova-mcu-answer-key/mcuapp_firmware.bin}
 FLAGS="--target=arm-arm-none-eabi -mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g"
 STOCK_STACK=2048
 STOCK_SP=0x20001128
