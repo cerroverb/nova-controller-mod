@@ -81,6 +81,22 @@
 #define MOD_KEY_FAST 0
 #endif
 
+/* Change 11: a frame that stops for RX_GAP_MS is dropped by both receive parsers (src/protocol/usart_it.c). */
+#ifndef MOD_RX_GAP
+#define MOD_RX_GAP 0
+#endif
+
+/* Change 10: the ADC interrupt below USART1, whose bytes it held back at 1000000 baud (src/drivers/adc_config.c). */
+#ifndef MOD_ADC_IRQ_LOW
+#define MOD_ADC_IRQ_LOW 0
+#endif
+
+#if MOD_RX_GAP && !MOD_RECOVERY
+#error "MOD_RX_GAP restarts the frame decoder of the recovery layer (MOD_RECOVERY)"
+#endif
+#if MOD_ADC_IRQ_LOW && !MOD_LINK_SPEED
+#error "MOD_ADC_IRQ_LOW is for the faster link of change 3 (MOD_LINK_SPEED)"
+#endif
 #if MOD_TX_DMA && !MOD_RECOVERY
 #error "MOD_TX_DMA needs MOD_RECOVERY: no image without the recovery layer may be flashed"
 #endif

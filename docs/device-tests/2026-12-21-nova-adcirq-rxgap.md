@@ -11,5 +11,3 @@ Result
 - 20 driver reloads in a row. All came up at 1000000 baud with CRC, none read below 990 reports/s, no new unanswered link request.
 - With the normal driver loaded again: 999 interrupts/s, and 60 s idle with 0 key events, 0 axis events and no key held.
 - The emulator suite on the Nova images passes with 2174 checks and 0 failed.
-
-The sources of the two changes are not in this repository yet. The delta in patcher/deltas builds the image.

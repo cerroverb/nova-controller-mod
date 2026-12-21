@@ -1,6 +1,26 @@
 #!/bin/sh
-# The all-off baseline in work/baseline has no recovery layer and must never be flashed.
+# Builds the modified firmware images from mod/src (see README.md). Never flashes anything.
+# Compile and link steps as in ../build/compile.sh and ../build/link.sh (same compiler builds, flags, startup,
+# scatter file and microlib), with the MOD_* switches of src/include/mod_config.h per image.
+#   out/nova-mod-recovery.bin        change 1
+#   out/nova-mod-recovery-txdma.bin  change 1 + change 2
+#   out/nova-mod-recovery-txdma-link.bin  changes 1 to 3
+#   out/nova-mod-recovery-txdma-link-fasti2c.bin  changes 1 to 4
+#   out/nova-mod-recovery-txdma-link-i2cdelayN.bin  changes 1 to 3 + the stock stick read with delay_us(N), N = 7, 6, 5
+#   out/nova-mod-recovery-txdma-link-fasti2c-i2cdelay5.bin  changes 1 to 4 with delay_us(5) (step 4e)
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-adcscan.bin  changes 1 to 3, delay_us(5), change 5
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-adcscan-loopidle.bin  the same plus change 6
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-loopidle.bin  changes 1 to 3, delay_us(5), change 6 (step 4g)
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-quieti2c.bin  4d without the debug lines of a missing acknowledge (4i)
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-linkquiet.bin  4i without reports during a link switch (4i-q)
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync.bin  4i-q with the stick read in steps between reports (change 7)
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc.bin  change 7 with report CRC on request (change 8)
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap.bin  change 8 with the 1 ms floor of change 7 kept
+#   out/nova-mod-recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast.bin  the same plus change 9
+# The baseline (all switches off) is linked into work/baseline only, to show that mod/src without switches is
+# still the decompiled stock source. It has no recovery layer and must never be flashed.
 set -eu
+# the toolchain and the key are root-owned under /opt
 ROOT=/opt
 TOOLCHAIN=${TOOLCHAIN:-$ROOT/odin3-mcu-matchcheck/toolchain}
 TC=$TOOLCHAIN/ac6/6.18/bin
@@ -11,7 +31,7 @@ STOCK_SP=0x20001128
 cd "$(dirname "$0")"
 MOD=$(pwd)
 
-# compile CONFIG_DIR DEFINES
+# compile CONFIG_DIR DEFINES: every src/**/*.c with the build that the ledger names for its file
 compile() {
   objdir=$1; defines=$2; fail=0
   mkdir -p "$objdir"
@@ -28,7 +48,7 @@ compile() {
   return $fail
 }
 
-# link CONFIG_DIR RECOVERY(0/1) STACK_SIZE
+# link CONFIG_DIR RECOVERY(0/1) STACK_SIZE: startup + objects -> CONFIG_DIR/odin.axf, .bin, .map
 link() {
   objdir=$1; recovery=$2; stack=$3
   set -- --pd "__MICROLIB SETA 1" --pd "MOD_STACK_SIZE SETA $stack"
@@ -48,7 +68,7 @@ initial_sp() {
   od -An -tx4 -N4 "$1/odin.bin" | tr -d ' '
 }
 
-# build NAME DEFINES RECOVERY(0/1). The second link shrinks the stack so the initial SP stays at the stock 0x20001128.
+# build NAME DEFINES RECOVERY(0/1): two links, the second with the stack shrunk so the initial SP stays at the stock value
 build() {
   name=$1; defines=$2; recovery=$3; objdir=work/$name
   rm -rf "$objdir"
@@ -89,6 +109,8 @@ build recovery-txdma-link-i2cdelay5-quieti2c-stickasync "$LINK -DMOD_I2C_DELAY=5
 build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1" 1
 build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1" 1
 build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1 -DMOD_KEY_FAST=1" 1
+build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1 -DMOD_KEY_FAST=1 -DMOD_ADC_IRQ_LOW=1" 1
+build recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap "$LINK -DMOD_I2C_DELAY=5 -DMOD_QUIET_I2C=1 -DMOD_LINK_QUIET=1 -DMOD_STICK_ASYNC=1 -DMOD_FRAME_CRC=1 -DMOD_CRC_CAP=1 -DMOD_KEY_FAST=1 -DMOD_ADC_IRQ_LOW=1 -DMOD_RX_GAP=1" 1
 rm -f out/*.bin
 for name in recovery recovery-txdma recovery-txdma-link recovery-txdma-link-fasti2c \
     recovery-txdma-link-i2cdelay7 recovery-txdma-link-i2cdelay6 recovery-txdma-link-i2cdelay5 \
@@ -99,7 +121,9 @@ for name in recovery recovery-txdma recovery-txdma-link recovery-txdma-link-fast
     recovery-txdma-link-i2cdelay5-quieti2c-linkquiet \
     recovery-txdma-link-i2cdelay5-quieti2c-stickasync \
     recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap \
-    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast; do
+    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast \
+    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq \
+    recovery-txdma-link-i2cdelay5-quieti2c-stickasync-crc-cap-keyfast-adcirq-rxgap; do
   cp work/$name/odin.bin out/nova-mod-$name.bin
 done
 (cd out && sha256sum ./*.bin > SHA256SUMS)

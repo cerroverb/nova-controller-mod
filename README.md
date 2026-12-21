@@ -1,4 +1,4 @@
-Controller firmware mod for the Retroid Pocket Nova. 1000 reports per second instead of 111, with a CRC on every report. No vendor code or bytes are included, the patcher builds the images from your own stock firmware.
+Controller firmware mod for the Retroid Pocket Nova. 1000 reports per second instead of 111, with a CRC on every report. No vendor firmware bytes are included, the patcher builds the images from your own stock firmware.
 
 | Retroid Pocket Nova on ROCKNIX | reports/s |
 |---|---|
@@ -52,8 +52,8 @@ Tested on one Retroid Pocket Nova on ROCKNIX nightly 20261219. Use at your own r
 
 docs/device-tests has the flash steps, the reboot and the sleep test. mod/README.md says what the port changed.
 
-To rebuild the images from source instead of the patcher, the decompiled stock source is needed in mod/src (cerroverb/nova-mcu-decomp). Set TOOLCHAIN to your Arm Compiler 6.18 folder (holding ac6/6.18/bin) and STOCK_FIRMWARE to your stock file, then run mod/build.sh. Without them the script looks under /opt.
+mod/src is the decompiled stock source (cerroverb/nova-mcu-decomp) with the mod behind its switches, and mod/stock-to-mod.diff lists every change to the stock files. To rebuild the images from source instead of the patcher, set TOOLCHAIN to your Arm Compiler 6.18 folder (holding ac6/6.18/bin) and STOCK_FIRMWARE to your stock file, then run mod/build.sh. Without them the script looks under /opt.
 
 Thanks to AYNThorOS/thor-gamepad-mcu (BSD-3-Clause) for the recovery, link and key code, Zephyr's crc16_sw.c (Apache-2.0), and portare-ch/portareos issue 447 for the update protocol notes.
 
-GPL-3.0-or-later for my own code, except mod/src which is MIT (mod/src/LICENSE) so it can be built into the vendor's firmware. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr, the notice in mod/src/startup/startup_gd32e23x.s). The stock firmware belongs to its vendor and is not part of this repository.
+GPL-3.0-or-later for my own code, except mod/src which is MIT (mod/src/LICENSE) so it can be built into the vendor's firmware. Ported files keep their licences (SPDX lines, mod/src/recovery/LICENSE-ThorOS, mod/src/link/LICENSE-Zephyr, the notice in mod/src/startup/startup_gd32e23x.s). The GD32E23x library files in mod/src/drivers keep their BSD-3-Clause headers. The decompiled stock files in mod/src reproduce the vendor's program and are not licensed by me. The stock firmware image belongs to its vendor and is not part of this repository.

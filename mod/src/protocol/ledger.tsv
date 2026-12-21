@@ -1,0 +1,13 @@
+0800352c	644	McuProtocolMain	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+08003a18	80	USART0_IRQHandler	usart_it.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+08003a68	40	USART1_IRQHandler	usart_it.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+08005250	140	processCMD	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+0800540c	468	processData	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+080055e0	180	processTestData	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+08005694	244	processWaitingData	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+08006014	88	sendCmdBuf	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+0800606c	28	sendCmdData0	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+08006088	100	sendCmdData0Buf	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+080060ec	172	sendUartTest	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+080061a4	216	set_parameter	protocol.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g
+0800627c	76	systick_init	systick.c	ac6/6.18	-mcpu=cortex-m0 -Os -fshort-enums -fshort-wchar -g

@@ -1,0 +1,5 @@
+# firmware address (Thumb bit set for functions) and symbol name
+0800426d drv_system_reset
+080042c9 flash_erase
+08004391 fputc
+08006901 printf
