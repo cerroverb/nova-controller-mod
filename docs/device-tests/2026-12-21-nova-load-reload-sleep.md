@@ -27,6 +27,7 @@ Sleep and wake
 Rumble
 
 - The gamepad node of this module has no force feedback. The module registers it only with a rumble-haptics device tree property, which the ROCKNIX device tree of the Nova does not have. ROCKNIX's built-in driver has rumble.
+- Fixed the same day with a rumble_haptics module parameter. Three rumble effects of 0.5 s played through the haptics driver without an error, 997 to 998 reports/s during them, no rejected frame. Nobody held the device, so the motor itself was not felt.
 
 Battery
 
